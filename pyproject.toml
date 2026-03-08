@@ -1,0 +1,18 @@
+[project]
+name = "obsidian-assistant"
+version = "0.1.0"
+
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bs4>=0.0.2",
+    "httpx>=0.28.1",
+    "mcp>=1.26.0",
+    "pyyaml>=6.0.3",
+    "trafilatura>=2.0.0",
+]
