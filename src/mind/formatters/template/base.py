@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from mind.extractors.models import ExtractedContent, Any
+    from mind.extractors.models import ExtractedContent
 
 class BaseTemplate(ABC):
     """模板基类."""

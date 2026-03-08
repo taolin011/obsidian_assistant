@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 from urllib.parse import urlparse
 
 from mcp.server.fastmcp import FastMCP
+from mind.extractors.sites.base import BaseExtractor
 from mind.mcp.state import AppState
 from mind.topic.manager import TopicManager
 
@@ -103,7 +103,7 @@ def register(mcp: FastMCP) -> None:
             extracted = await extractor.extract(url, html)
 
             # 2. 处理图片
-            image_infos: list[dict[str, Any]] = []
+            image_infos: list[dict[str, str]] = []
             processed_content = extracted.content
 
             if download_images and extracted.images:
@@ -204,7 +204,7 @@ def _ensure_topic(
         )
 
 
-def _select_extractor(url: str) -> Any:
+def _select_extractor(url: str) -> BaseExtractor:
     """根据 URL 选择合适的提取器."""
     from mind.extractors import WebExtractor
     from mind.extractors.sites import WechatExtractor, ZhihuExtractor
