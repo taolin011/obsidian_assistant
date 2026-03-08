@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
 
-from pa.mcp.state import AppState
+from mind.mcp.state import AppState
 
 
 def register(mcp: FastMCP) -> None:
@@ -117,7 +117,7 @@ def register(mcp: FastMCP) -> None:
 
 def _handle_list(topic_manager: object) -> str:
     """处理 list 操作."""
-    from pa.topics.manager import TopicManager
+    from mind.topic.manager import TopicManager
 
     assert isinstance(topic_manager, TopicManager)
     topics = topic_manager.get_all_topics()
@@ -143,7 +143,7 @@ def _handle_create(
     parent: str | None,
 ) -> str:
     """处理 create 操作."""
-    from pa.topics.manager import TopicManager
+    from mind.topic.manager import TopicManager
 
     assert isinstance(topic_manager, TopicManager)
 
@@ -181,7 +181,7 @@ def _handle_update(
     parent: str | None,
 ) -> str:
     """处理 update 操作."""
-    from pa.topics.manager import TopicManager
+    from mind.topic.manager import TopicManager
 
     assert isinstance(topic_manager, TopicManager)
 
@@ -207,7 +207,7 @@ def _handle_update(
 
 def _handle_delete(topic_manager: object, topic_key: str | None) -> str:
     """处理 delete 操作."""
-    from pa.topics.manager import TopicManager
+    from mind.topic.manager import TopicManager
 
     assert isinstance(topic_manager, TopicManager)
 
@@ -223,7 +223,7 @@ def _handle_delete(topic_manager: object, topic_key: str | None) -> str:
 
 def _handle_suggest_merge(topic_manager: object) -> str:
     """处理 suggest_merge 操作."""
-    from pa.topics.manager import TopicManager
+    from mind.topic.manager import TopicManager
 
     assert isinstance(topic_manager, TopicManager)
 
