@@ -44,8 +44,8 @@ routing:
 # 同步配置
 sync:
   # 原始数据保存目录
-  raw_dir: "data/raw"
+  raw_dir: "/Users/toln/Documents/Obsidian Vault/raw"
   # Context 输出目录
-  context_dir: "data/context"
+  context_dir: "/Users/toln/Documents/Obsidian Vault/context"
   # 是否保留历史版本
   keep_history: false
