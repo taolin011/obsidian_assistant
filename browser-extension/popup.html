@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 14px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-primary {
+      background: #4361ee;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #3a56d4; }
+    .btn-primary:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #2d3748;
+      color: #e0e0e0;
+      border: 1px solid #4a5568;
+    }
+    .btn-secondary:hover { background: #3d4a5c; }
+    .status {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+      word-break: break-all;
+    }
+    .status.success {
+      display: block;
+      background: #1b4332;
+      color: #95d5b2;
+      border: 1px solid #2d6a4f;
+    }
+    .status.error {
+      display: block;
+      background: #3d0000;
+      color: #ff6b6b;
+      border: 1px solid #660000;
+    }
+    .status.loading {
+      display: block;
+      background: #1a3a5c;
+      color: #90cdf4;
+      border: 1px solid #2a5a8c;
+    }
+    .info {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #333;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.6;
+    }
+    .info code {
+      background: #2d3748;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 10px;
+    }
+    .page-info {
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #16213e;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .page-info .title {
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .page-info .url {
+      color: #666;
+      font-size: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 LLM Wiki Clipper</h1>
+  <p class="subtitle">抓取页面 HTML → 发送给 MCP 处理</p>
+
+  <div id="pageInfo" class="page-info">
+    <div class="title" id="pageTitle">加载中...</div>
+    <div class="url" id="pageUrl"></div>
+  </div>
+
+  <button id="clipBtn" class="btn btn-primary">📋 抓取并暂存</button>
+  <button id="clipSendBtn" class="btn btn-secondary">🚀 抓取并发送到 MCP Server</button>
+
+  <div id="status" class="status"></div>
+
+  <div class="info">
+    <strong>工作流程：</strong><br>
+    1. 点击「抓取并暂存」→ HTML 存入本地文件<br>
+    2. 在 IDE 中对 AI 说「收集最近抓取的页面」<br>
+    3. MCP <code>collect_content</code> 工具完成提取+写入<br>
+    <br>
+    或者「抓取并发送到 MCP Server」直接推送。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

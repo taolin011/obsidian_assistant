@@ -208,9 +208,12 @@ class ImageHandler:
         return f"img_{url_hash}{ext}"
     
     def _get_relative_path(self, local_path: Path) -> str:
-        """获取相对于 assets 目录的路径."""
-        # 返回 Obsidian 兼容的路径格式
-        return f"assets/images/{local_path.name}"
+        """获取相对于文章目录的路径.
+
+        文章保存在 raw/<domain>/articles/，图片在 raw/<domain>/assets/，
+        所以相对路径为 ../assets/<filename>。
+        """
+        return f"../assets/{local_path.name}"
     
     async def download_single(self, url: str) -> dict[str,str | bool]:
         """下载单张图片 (对外接口)."""

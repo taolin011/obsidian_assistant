@@ -1,5 +1,5 @@
 """配置管理模块."""
 
-from mind.config.setting import Config, TopicConfig, load_config
+from mind.config.setting import Config, DomainConfig, load_config
 
-__all__ = ["Config", "TopicConfig", "load_config"]
+__all__ = ["Config", "DomainConfig", "load_config"]
